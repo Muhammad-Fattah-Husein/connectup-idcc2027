@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConnectUp — Community Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+      <a href="#dashboard" class="brand">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>ConnectUp</span>
+      </a>
+      <select class="select" id="communitySwitcher" aria-label="Switch community" style="padding:0.42rem 0.7rem;font-size:13.5px;width:auto;max-width:220px;"></select>
+    </div>
+
+    <div class="topbar-right">
+      <span class="tag tag-dark" id="headerRoleBadge">MEMBER</span>
+      <div class="lang-toggle" role="group" aria-label="Interface language">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+      <a href="#account" class="btn btn-outline btn-sm" id="headerAccountBtn">Account</a>
+    </div>
+  </header>
+
+  <div class="portal-layout">
+    <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+      <div id="sidebarNav"></div>
+      <div style="border-top:1px solid var(--border);padding-top:1rem;display:grid;gap:0.45rem;">
+        <div id="dbStatusBadge" class="tag tag-muted" style="justify-content:center;">SYNC: SUPABASE</div>
+        <button type="button" class="btn btn-outline btn-sm" id="signOutBtn" style="width:100%;">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="portal-main" id="mainView"></main>
+  </div>
+
+  <div id="drawerLayer" class="hidden">
+    <div class="backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <strong id="drawerTitle" style="font-size:16px;">Details</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="closeDrawerBtn">Close</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="supabase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

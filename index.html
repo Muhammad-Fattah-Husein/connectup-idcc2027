@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConnectUp — One Calm Home for Every Community</title>
+  <meta name="description" content="A universal multi-community portal uniting announcements, events with live RSVP, structured chat, discussions, polls, member directory, and resources.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>ConnectUp</span>
+      </a>
+    </div>
+
+    <nav class="landing-nav" aria-label="Primary navigation">
+      <a href="#modules" data-i18n="navModules">Modules</a>
+      <a href="#roles" data-i18n="navRoles">Roles</a>
+      <a href="#top" data-i18n="navSignIn">Sign in</a>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="lang-toggle" role="group" aria-label="Interface language">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Split Login / Sign-In Gate + Noticeboard Preview -->
+    <section class="auth-split" aria-label="Sign in to ConnectUp">
+      <div class="auth-left">
+        <h1 data-i18n="heroTitle">One calm home for every community.</h1>
+        <p class="auth-lead" data-i18n="heroLead">Announcements, events, polls, resources, structured chat, and discussions — organized cleanly instead of buried in noisy group chats.</p>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab" role="tab" id="tabSignIn" aria-selected="true" data-i18n="tabSignIn">Sign in</button>
+          <button type="button" class="auth-tab" role="tab" id="tabSignUp" aria-selected="false" data-i18n="tabSignUp">Create account</button>
+        </div>
+
+        <form id="authForm" class="auth-form" novalidate>
+          <div class="field hidden" id="nameField">
+            <label for="authName" data-i18n="lblName">Full name</label>
+            <input id="authName" class="input" type="text" placeholder="e.g. Nadia Kusuma">
+          </div>
+          <div class="field">
+            <label for="authEmail" data-i18n="lblEmail">Email address</label>
+            <input id="authEmail" class="input" type="email" placeholder="you@community.org" required>
+          </div>
+          <div class="field">
+            <label for="authPass" data-i18n="lblPass">Password</label>
+            <input id="authPass" class="input" type="password" placeholder="••••••••" required>
+          </div>
+          <div id="authError" class="tag-danger hidden" style="padding:0.65rem 0.85rem;border-radius:6px;font-size:13.5px;" role="alert"></div>
+          <button type="submit" class="btn btn-primary" id="authSubmitBtn" style="width:100%;" data-i18n="btnSignIn">Sign in to portal</button>
+        </form>
+
+        <div class="quick-label" data-i18n="quickLabel">Quick demo login (instant access)</div>
+        <div class="quick-grid">
+          <button type="button" class="btn btn-dark btn-sm" data-quick="super_admin" data-i18n="roleSuper">Super Admin</button>
+          <button type="button" class="btn btn-outline btn-sm" data-quick="community_admin" data-i18n="roleAdmin">Community Admin</button>
+          <button type="button" class="btn btn-outline btn-sm" data-quick="member" data-i18n="roleMember">Member</button>
+        </div>
+      </div>
+
+      <aside class="auth-right" aria-label="Live portal preview">
+        <article class="card card-pinned preview-wide">
+          <span class="tag" data-i18n="prevPinned">Pinned announcement</span>
+          <h2 style="font-size:22px;font-weight:600;margin:0.65rem 0 0.4rem;line-height:1.25;" data-i18n="prevAnnTitle">Q1 2027 Workshop Schedule &amp; Mentor Signups Open</h2>
+          <p data-i18n="prevAnnBody">Keep official dates, slides, and venue guides visible at the top instead of scrolling away inside WhatsApp or Discord.</p>
+        </article>
+        <article class="card">
+          <span class="tag" data-i18n="prevEventTag">Event · RSVP open</span>
+          <h3>Jakarta Web Meetup</h3>
+          <p class="tabular">Jan 18 · 18:30 WIB · 42/60 going</p>
+        </article>
+        <article class="card">
+          <span class="tag tag-amber" data-i18n="prevPollTag">Live poll · 44%</span>
+          <h3 data-i18n="prevPollTitle">Next workshop track?</h3>
+          <p>Web Accessibility vs Supabase</p>
+          <div style="height:8px;background:#e7e5de;border-radius:99px;margin-top:0.75rem;overflow:hidden;">
+            <div style="height:100%;width:68%;background:#1b6b4a;"></div>
+          </div>
+        </article>
+        <article class="card preview-wide">
+          <span class="tag tag-muted" data-i18n="prevChatTag">Structured chat → News</span>
+          <h3 data-i18n="prevChatTitle">Promote great chat answers into permanent announcements in one click.</h3>
+        </article>
+      </aside>
+    </section>
+
+    <!-- 6-Module Showcase -->
+    <section class="landing-section" id="modules">
+      <h2 data-i18n="modulesTitle">Everything a global community needs, structured.</h2>
+      <p style="color:var(--ink-muted);max-width:58ch;" data-i18n="modulesSub">Designed to replace messy message chains with calm, permanent spaces every member can search anytime.</p>
+      <div class="module-grid">
+        <article class="card"><span class="tag">01</span><h3 data-i18n="m1t">News &amp; Announcements</h3><p data-i18n="m1d">Pin official updates, filter by category, and bookmark important posts.</p></article>
+        <article class="card"><span class="tag">02</span><h3 data-i18n="m2t">Events &amp; Live RSVP</h3><p data-i18n="m2d">Clear timezones, live seat headcounts, and one-click RSVP toggles.</p></article>
+        <article class="card"><span class="tag">03</span><h3 data-i18n="m3t">Structured Chat</h3><p data-i18n="m3d">Topic channels with Admin Promote-to-News so key answers stay found.</p></article>
+        <article class="card"><span class="tag">04</span><h3 data-i18n="m4t">Discussions &amp; Upvotes</h3><p data-i18n="m4d">Threaded proposals and Q&amp;A with voting and solved markers.</p></article>
+        <article class="card"><span class="tag">05</span><h3 data-i18n="m5t">Community Polls</h3><p data-i18n="m5d">Real-time voting with animated result bars synced to Supabase.</p></article>
+        <article class="card"><span class="tag">06</span><h3 data-i18n="m6t">Directory &amp; Resources</h3><p data-i18n="m6d">Discover members by skill and country, plus curated guides and templates.</p></article>
+      </div>
+    </section>
+
+    <!-- 3 Roles Strip -->
+    <section class="landing-section" id="roles">
+      <h2 data-i18n="rolesTitle">Built for three clear roles.</h2>
+      <div class="module-grid">
+        <article class="card">
+          <span class="tag tag-dark">Super Admin</span>
+          <h3 data-i18n="r1t">Platform Governance</h3>
+          <p data-i18n="r1d">Create or pause global communities, assign admins, inspect metrics, and moderate across all hubs.</p>
+          <button type="button" class="btn btn-dark btn-sm" style="margin-top:1rem;" data-quick="super_admin" data-i18n="trySuper">Try Super Admin</button>
+        </article>
+        <article class="card">
+          <span class="tag">Community Admin</span>
+          <h3 data-i18n="r2t">Hub Organizer</h3>
+          <p data-i18n="r2d">Publish and pin news, host events, launch polls, add resources, and promote chat messages.</p>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:1rem;" data-quick="community_admin" data-i18n="tryAdmin">Try Community Admin</button>
+        </article>
+        <article class="card">
+          <span class="tag tag-muted">Member</span>
+          <h3 data-i18n="r3t">Active Participant</h3>
+          <p data-i18n="r3d">RSVP to events, vote in polls, post discussions, chat in channels, and manage your account.</p>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:1rem;" data-quick="member" data-i18n="tryMember">Try Member</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--border);padding:1.75rem clamp(1.25rem,3vw,2.5rem);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);">
+    <span>CONNECTUP — IDCC 2027</span>
+    <span>PURE VANILLA HTML + CSS + JS · SUPABASE POSTGRESQL</span>
+  </footer>
+
+  <script src="supabase-config.js"></script>
+  <script src="data.js"></script>
+  <script>
+    const I18N = {
+      en: {
+        navModules: 'Modules', navRoles: 'Roles', navSignIn: 'Sign in',
+        heroTitle: 'One calm home for every community.',
+        heroLead: 'Announcements, events, polls, resources, structured chat, and discussions — organized cleanly instead of buried in noisy group chats.',
+        tabSignIn: 'Sign in', tabSignUp: 'Create account',
+        lblName: 'Full name', lblEmail: 'Email address', lblPass: 'Password',
+        btnSignIn: 'Sign in to portal', btnSignUp: 'Create member account',
+        quickLabel: 'Quick demo login (instant access)',
+        roleSuper: 'Super Admin', roleAdmin: 'Community Admin', roleMember: 'Member',
+        prevPinned: 'Pinned announcement',
+        prevAnnTitle: 'Q1 2027 Workshop Schedule & Mentor Signups Open',
+        prevAnnBody: 'Keep official dates, slides, and venue guides visible at the top instead of scrolling away inside WhatsApp or Discord.',
+        prevEventTag: 'Event · RSVP open', prevPollTag: 'Live poll · 44%',
+        prevPollTitle: 'Next workshop track?', prevChatTag: 'Structured chat → News',
+        prevChatTitle: 'Promote great chat answers into permanent announcements in one click.',
+        modulesTitle: 'Everything a global community needs, structured.',
+        modulesSub: 'Designed to replace messy message chains with calm, permanent spaces every member can search anytime.',
+        m1t: 'News & Announcements', m1d: 'Pin official updates, filter by category, and bookmark important posts.',
+        m2t: 'Events & Live RSVP', m2d: 'Clear timezones, live seat headcounts, and one-click RSVP toggles.',
+        m3t: 'Structured Chat', m3d: 'Topic channels with Admin Promote-to-News so key answers stay found.',
+        m4t: 'Discussions & Upvotes', m4d: 'Threaded proposals and Q&A with voting and solved markers.',
+        m5t: 'Community Polls', m5d: 'Real-time voting with animated result bars synced to Supabase.',
+        m6t: 'Directory & Resources', m6d: 'Discover members by skill and country, plus curated guides and templates.',
+        rolesTitle: 'Built for three clear roles.',
+        r1t: 'Platform Governance', r1d: 'Create or pause global communities, assign admins, inspect metrics, and moderate across all hubs.',
+        r2t: 'Hub Organizer', r2d: 'Publish and pin news, host events, launch polls, add resources, and promote chat messages.',
+        r3t: 'Active Participant', r3d: 'RSVP to events, vote in polls, post discussions, chat in channels, and manage your account.',
+        trySuper: 'Try Super Admin', tryAdmin: 'Try Community Admin', tryMember: 'Try Member'
+      },
+      id: {
+        navModules: 'Modul', navRoles: 'Peran', navSignIn: 'Masuk',
+        heroTitle: 'Satu rumah rapi untuk setiap komunitas.',
+        heroLead: 'Pengumuman, event, polling, resource, chat terstruktur, dan diskusi — tersusun rapi tanpa tenggelam di grup chat yang ramai.',
+        tabSignIn: 'Masuk', tabSignUp: 'Buat akun',
+        lblName: 'Nama lengkap', lblEmail: 'Alamat email', lblPass: 'Kata sandi',
+        btnSignIn: 'Masuk ke portal', btnSignUp: 'Buat akun member',
+        quickLabel: 'Login demo cepat (akses instan)',
+        roleSuper: 'Super Admin', roleAdmin: 'Admin Komunitas', roleMember: 'Member',
+        prevPinned: 'Pengumuman tersemat',
+        prevAnnTitle: 'Jadwal Workshop Q1 2027 & Pendaftaran Mentor Dibuka',
+        prevAnnBody: 'Simpan tanggal resmi, materi, dan panduan lokasi tetap terlihat di atas tanpa tenggelam di WhatsApp atau Discord.',
+        prevEventTag: 'Event · RSVP dibuka', prevPollTag: 'Polling langsung · 44%',
+        prevPollTitle: 'Topik workshop berikutnya?', prevChatTag: 'Chat terstruktur → Berita',
+        prevChatTitle: 'Angkat jawaban penting dari chat menjadi pengumuman permanen dalam satu klik.',
+        modulesTitle: 'Semua kebutuhan komunitas global, tertata rapi.',
+        modulesSub: 'Dirancang menggantikan pesan berantakan dengan ruang permanen yang mudah dicari kapan saja.',
+        m1t: 'Berita & Pengumuman', m1d: 'Sematkan info resmi, filter kategori, dan tandai postingan penting.',
+        m2t: 'Event & RSVP Langsung', m2d: 'Zona waktu jelas, jumlah peserta real-time, dan RSVP sekali klik.',
+        m3t: 'Chat Terstruktur', m3d: 'Kanal topik dengan fitur Promote-to-News untuk admin.',
+        m4t: 'Diskusi & Upvote', m4d: 'Thread usulan dan tanya jawab lengkap dengan voting dan status selesai.',
+        m5t: 'Polling Komunitas', m5d: 'Voting langsung dengan grafik persentase tersinkron ke Supabase.',
+        m6t: 'Direktori & Resource', m6d: 'Temukan anggota berdasarkan keahlian/negara plus panduan terkurasi.',
+        rolesTitle: 'Dirancang untuk tiga peran jelas.',
+        r1t: 'Pengelola Platform', r1d: 'Buat atau jeda komunitas, atur admin, pantau metrik global, dan moderasi lintas hub.',
+        r2t: 'Pengurus Komunitas', r2d: 'Terbitkan berita, buat event, luncurkan polling, tambah resource, dan kelola chat.',
+        r3t: 'Anggota Aktif', r3d: 'RSVP event, vote polling, ikut diskusi, kirim chat, dan kelola akun pribadi.',
+        trySuper: 'Coba Super Admin', tryAdmin: 'Coba Admin Komunitas', tryMember: 'Coba Member'
+      }
+    };
+
+    const DEMO_USERS = {
+      super_admin: { id: 'usr-super', name: 'Nadia Kusuma', email: 'super@connectup.org', role: 'super_admin', community_id: 'comm-jkt', country: 'Indonesia', timezone: 'WIB (UTC+7)', skills: 'Governance, Product, Community Ops', bio: 'Platform steward overseeing all global ConnectUp communities and moderation policies.' },
+      community_admin: { id: 'usr-admin', name: 'Raka Pratama', email: 'admin@connectup.org', role: 'community_admin', community_id: 'comm-jkt', country: 'Indonesia', timezone: 'WIB (UTC+7)', skills: 'Frontend, Event Ops, Mentoring', bio: 'Lead organizer for Jakarta Tech Collective running monthly accessibility & web workshops.' },
+      member: { id: 'usr-member', name: 'Alya Rahma', email: 'member@connectup.org', role: 'member', community_id: 'comm-jkt', country: 'Indonesia', timezone: 'WIB (UTC+7)', skills: 'UI Design, Research, HTML/CSS', bio: 'Product design student exploring inclusive design systems and open-source collaboration.' }
+    };
+
+    let mode = 'signin';
+    let lang = ConnectUpDB.getPrefs().lang || 'en';
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      document.getElementById('authSubmitBtn').textContent = mode === 'signin' ? I18N[lang].btnSignIn : I18N[lang].btnSignUp;
+      document.querySelectorAll('.lang-btn').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => {
+      lang = b.dataset.lang;
+      const p = ConnectUpDB.getPrefs();
+      ConnectUpDB.setPrefs({ ...p, lang });
+      applyLang();
+    }));
+
+    document.getElementById('tabSignIn').addEventListener('click', () => {
+      mode = 'signin';
+      document.getElementById('tabSignIn').setAttribute('aria-selected', 'true');
+      document.getElementById('tabSignUp').setAttribute('aria-selected', 'false');
+      document.getElementById('nameField').classList.add('hidden');
+      applyLang();
+    });
+
+    document.getElementById('tabSignUp').addEventListener('click', () => {
+      mode = 'signup';
+      document.getElementById('tabSignIn').setAttribute('aria-selected', 'false');
+      document.getElementById('tabSignUp').setAttribute('aria-selected', 'true');
+      document.getElementById('nameField').classList.remove('hidden');
+      applyLang();
+    });
+
+    function enterAs(user) {
+      ConnectUpDB.setSession(user);
+      const dest = user.role === 'super_admin' ? 'portal.html#super-admin'
+        : user.role === 'community_admin' ? 'portal.html#admin'
+        : 'portal.html#dashboard';
+      window.location.href = dest;
+    }
+
+    document.querySelectorAll('[data-quick]').forEach((btn) => {
+      btn.addEventListener('click', () => enterAs(DEMO_USERS[btn.dataset.quick]));
+    });
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('authPass').value.trim();
+      const name = document.getElementById('authName').value.trim();
+      const err = document.getElementById('authError');
+
+      if (!email || !pass) {
+        err.textContent = lang === 'id' ? 'Mohon isi email dan kata sandi.' : 'Please enter both email and password.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+
+      if (mode === 'signup') {
+        const newUser = {
+          id: ConnectUpDB.uid('usr'),
+          name: name || email.split('@')[0],
+          email,
+          role: 'member',
+          community_id: 'comm-jkt',
+          country: 'Global',
+          timezone: 'UTC',
+          skills: 'Community Member',
+          bio: 'Joined via ConnectUp portal.',
+          show_email: true
+        };
+        await ConnectUpDB.insert('profiles', newUser);
+        enterAs(newUser);
+        return;
+      }
+
+      const profiles = await ConnectUpDB.list('profiles');
+      const match = profiles.find((p) => String(p.email).toLowerCase() === email);
+      if (match) {
+        enterAs(match);
+      } else {
+        enterAs({ ...DEMO_USERS.member, email, name: email.split('@')[0] });
+      }
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>
