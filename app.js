@@ -491,7 +491,15 @@
   /* 6. STRUCTURED CHAT (+ Promote to News!) */
   function renderChat(main, comm) {
     const channels = ['general', 'events', 'introductions', 'help-desk'];
-    const msgs = byComm(store.chat_messages).filter((m) => m.channel === activeChannel);
+    const msgs = byComm(store.chat_messages)
+      .filter((m) => m.channel === activeChannel)
+      .slice()
+      .sort((a, b) => {
+        const ta = a.created_at ? Date.parse(a.created_at) : 0;
+        const tb = b.created_at ? Date.parse(b.created_at) : 0;
+        if (ta !== tb) return ta - tb;
+        return String(a.id || '').localeCompare(String(b.id || ''));
+      });
     main.innerHTML = `
       <div class="page-head">
         <div><h1>${t('chat')}</h1><p>Calm topic channels for ${esc(comm.name)}. Admins can promote any message to permanent News.</p></div>
@@ -530,6 +538,9 @@
       </div>
     `;
 
+    const msgBox = main.querySelector('.chat-messages');
+    if (msgBox) msgBox.scrollTop = msgBox.scrollHeight;
+
     main.querySelectorAll('[data-ch]').forEach((b) => b.addEventListener('click', () => { activeChannel = b.dataset.ch; renderChat(main, comm); bindCommonActions(main); }));
     main.querySelectorAll('[data-promote-msg]').forEach((b) => b.addEventListener('click', async () => {
       const m = store.chat_messages.find((x) => x.id === b.dataset.promoteMsg);
@@ -560,7 +571,8 @@
         author_role: user.role,
         body,
         is_pinned: false,
-        time_label: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        time_label: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        created_at: new Date().toISOString()
       });
       toast('Message sent');
       await refreshAll();
